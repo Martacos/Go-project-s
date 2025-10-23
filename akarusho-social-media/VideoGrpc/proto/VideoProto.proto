@@ -1,0 +1,93 @@
+syntax = "proto3";
+
+package upload;
+option go_package = "./proto";
+
+// Service pour l'upload et la gestion des vidéos.
+service FileUploadService {
+    rpc UploadFileChunk (FileUploadChunkRequest) returns (FileUploadChunkResponse);
+    rpc ListVideo (Empty) returns (ListVideoResponse);
+    rpc SaveVideoMetadata (VideoMetadata) returns (SaveVideoResponse);
+    rpc GetVideoByCode (GetVideoByCodeRequest) returns (GetVideoByCodeResponse);
+    rpc UpdateVideoMetadata (UpdateVideoRequest) returns (UpdateVideoResponse);
+    rpc DeleteVideo (DeleteVideoRequest) returns (DeleteVideoResponse);
+}
+
+message UploadFileResponse {
+    string url = 1;        // URL d'accès à la vidéo (ex. dataURL ou URL HTTP)
+    string id = 2;         // Identifiant généré (par exemple, l'UUID)
+    uint64 size = 3;       // Taille de la vidéo en octets
+}
+
+message FileUploadChunkRequest {
+    string uuid = 1;       // UUID généré côté client ou à générer côté serveur si absent
+    bytes chunk = 2;       // Partie (chunk) des données vidéo
+    uint64 offset = 3;     // Offset du chunk dans le fichier complet
+    uint64 size = 4;       // Taille totale de la vidéo (pour l'initialisation)
+    string name = 5;       // Nom d'origine de la vidéo, envoyé par le client
+    string type = 6;       // MIME type de la vidéo
+    bool finished = 7;     // Indique si c'est le dernier chunk
+}
+
+message FileUploadChunkResponse {
+    oneof data {
+        UploadFileResponse info = 1;
+        Empty empty = 2;
+    }
+}
+
+message ListVideoResponse {
+    repeated UploadFileResponse videos = 1;
+}
+
+message Empty {}
+
+message VideoMetadata {
+    string code = 1;          // Code unique de la vidéo
+    string userCode = 2;      // Code de l'utilisateur propriétaire
+    // IMPORTANT : ce champ doit contenir le chemin complet incluant le nouveau nom généré par le serveur (UUID + extension)
+    string pathVideo = 3;     
+    string descriptions = 4;  // Description de la vidéo
+    int64 size = 5;           // Taille de la vidéo en octets
+    string created_at = 6;    // Date de création (format RFC3339)
+}
+
+message SaveVideoResponse {
+    bool success = 1;
+    string message = 2;
+    VideoMetadata metadata = 3;
+}
+
+message GetVideoByCodeRequest {
+    string code = 1;
+}
+
+message GetVideoByCodeResponse {
+    VideoMetadata metadata = 1;
+    string urlVideo = 2;  // URL d'accès à la vidéo
+}
+
+message UpdateVideoRequest {
+    string code = 1;
+    string userCode = 2;
+    // Ce champ doit contenir le nouveau nom final de la vidéo (généré par le serveur) qui sera joint au chemin d'upload
+    string pathVideo = 3;     
+    string descriptions = 4;
+    int64 size = 5;
+    string updated_at = 6;    
+}
+
+message UpdateVideoResponse {
+    bool success = 1;
+    string message = 2;
+    VideoMetadata metadata = 3;
+}
+
+message DeleteVideoRequest {
+    string code = 1;
+}
+
+message DeleteVideoResponse {
+    bool success = 1;
+    string message = 2;
+}

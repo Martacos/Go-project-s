@@ -1,0 +1,82 @@
+syntax = "proto3";
+
+package likes;
+
+option go_package = "likegrpc/proto";
+
+import "google/protobuf/timestamp.proto";
+
+message Like {
+  string id = 1;             
+  string like_code = 2;        
+  string content_code = 3;    
+  string like_type = 4;       
+  int64 like_count = 5;       
+  google.protobuf.Timestamp created_at = 6;
+  google.protobuf.Timestamp updated_at = 7;
+}
+
+message LikeDetail {
+  string id = 1;                   
+  string like_details_code = 2;   
+  string like_code = 3;           
+  string user_code = 4;           
+  google.protobuf.Timestamp created_at = 5;
+  google.protobuf.Timestamp updated_at = 6;
+}
+
+message CreateLikeRequest {
+  string like_type = 1;      
+  string content_code = 2;   
+  string user_code = 3;       
+}
+
+message CreateLikeResponse {
+  string like_detail_id = 1;  
+  string like_code = 2;       
+  int64 like_count = 3;     
+}
+
+message GetLikeRequest {
+  string like_code = 1;     
+}
+
+message GetLikeResponse {
+  Like like = 1;
+  repeated LikeDetail like_details = 2;
+}
+
+message UpdateLikeDetailRequest {
+  string like_details_code = 1;
+  string user_code = 2;     
+}
+
+message UpdateLikeDetailResponse {
+  string message = 1;
+}
+
+message DeleteLikeDetailRequest {
+  string like_details_code = 1;
+}
+
+message DeleteLikeDetailResponse {
+  string message = 1;
+}
+
+message ListLikesRequest {}
+
+message ListLikesResponse {
+  repeated Like likes = 1;
+}
+
+service LikeService {
+  rpc CreateLike(CreateLikeRequest) returns (CreateLikeResponse);
+  
+  rpc GetLike(GetLikeRequest) returns (GetLikeResponse);
+  
+  rpc UpdateLikeDetail(UpdateLikeDetailRequest) returns (UpdateLikeDetailResponse);
+  
+  rpc DeleteLikeDetail(DeleteLikeDetailRequest) returns (DeleteLikeDetailResponse);
+  
+  rpc ListLikes(ListLikesRequest) returns (ListLikesResponse);
+}

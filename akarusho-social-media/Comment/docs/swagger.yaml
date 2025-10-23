@@ -1,0 +1,257 @@
+basePath: /api
+definitions:
+  command.CommentCreatedCommand:
+    properties:
+      comment:
+        maxLength: 300
+        minLength: 2
+        type: string
+      comment_type:
+        maxLength: 30
+        minLength: 2
+        type: string
+      content_code:
+        maxLength: 20
+        minLength: 5
+        type: string
+      user_code:
+        maxLength: 20
+        minLength: 3
+        type: string
+    required:
+    - comment
+    - comment_type
+    - content_code
+    - user_code
+    type: object
+  command.CommentUpdatedCommand:
+    properties:
+      comment:
+        maxLength: 300
+        minLength: 2
+        type: string
+      comment_code:
+        maxLength: 20
+        minLength: 3
+        type: string
+      comment_type:
+        maxLength: 30
+        minLength: 2
+        type: string
+      user_code:
+        maxLength: 20
+        minLength: 3
+        type: string
+    required:
+    - comment
+    - comment_code
+    - comment_type
+    - user_code
+    type: object
+  dto.MessageResponse:
+    properties:
+      data: {}
+      message:
+        type: string
+      success:
+        type: boolean
+    type: object
+host: 192.168.80.35:4003
+info:
+  contact: {}
+  description: Ceci est une API de test Swagger pour Gin et Gorm
+  title: Mon API Swagger
+  version: "1.0"
+paths:
+  /v1/comment-details/lookup-comment-details:
+    get:
+      consumes:
+      - application/json
+      description: Récupère la liste de tous les details des commentaires enregistrés.
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Liste des details du commentaires récupérée avec succès
+          schema:
+            $ref: '#/definitions/dto.MessageResponse'
+        "500":
+          description: Échec de la récupération des details du commentaires
+          schema:
+            $ref: '#/definitions/dto.MessageResponse'
+      summary: Retrieve all comment details
+      tags:
+      - CommentDetails
+  /v1/comment/comment-create:
+    post:
+      consumes:
+      - application/json
+      description: Enregistre un nouveau commentaire avec les données fournies dans
+        le body.
+      parameters:
+      - description: Comment Info
+        in: body
+        name: comment
+        required: true
+        schema:
+          $ref: '#/definitions/command.CommentCreatedCommand'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Comment created successfully
+          schema:
+            $ref: '#/definitions/dto.MessageResponse'
+        "400":
+          description: Binding or validation error
+          schema:
+            $ref: '#/definitions/dto.MessageResponse'
+        "500":
+          description: Internal server error
+          schema:
+            $ref: '#/definitions/dto.MessageResponse'
+      summary: Create a new comment
+      tags:
+      - Comment
+  /v1/comment/comment-delete/{commentDetailsCode}:
+    delete:
+      consumes:
+      - application/json
+      description: Supprime un détail de commentaire spécifique en utilisant son code
+        unique.
+      parameters:
+      - description: Code unique du détail du commentaire à supprimer
+        in: path
+        name: commentDetailsCode
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Détail du commentaire supprimé avec succès
+          schema:
+            $ref: '#/definitions/dto.MessageResponse'
+        "404":
+          description: Détail du commentaire introuvable
+          schema:
+            $ref: '#/definitions/dto.MessageResponse'
+        "500":
+          description: Erreur interne du serveur
+          schema:
+            $ref: '#/definitions/dto.MessageResponse'
+      summary: Supprimer un détail de commentaire
+      tags:
+      - Comment
+  /v1/comment/comment-update:
+    put:
+      consumes:
+      - application/json
+      description: Met à jour le contenu d'un commentaire existant
+      parameters:
+      - description: Données du commentaire à mettre à jour
+        in: body
+        name: comment
+        required: true
+        schema:
+          $ref: '#/definitions/command.CommentUpdatedCommand'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Commentaire mis à jour avec succès
+          schema:
+            $ref: '#/definitions/dto.MessageResponse'
+        "400":
+          description: Erreur de validation
+          schema:
+            $ref: '#/definitions/dto.MessageResponse'
+        "404":
+          description: Commentaire non trouvé
+          schema:
+            $ref: '#/definitions/dto.MessageResponse'
+        "500":
+          description: Erreur interne du serveur
+          schema:
+            $ref: '#/definitions/dto.MessageResponse'
+      summary: Mettre à jour un commentaire
+      tags:
+      - Comment
+  /v1/comment/lookup-comment:
+    get:
+      consumes:
+      - application/json
+      description: Récupère la liste de tous les commentaires enregistrés.
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Liste des commentaires récupérée avec succès
+          schema:
+            $ref: '#/definitions/dto.MessageResponse'
+        "500":
+          description: Échec de la récupération des commentaires
+          schema:
+            $ref: '#/definitions/dto.MessageResponse'
+      summary: Retrieve all comments
+      tags:
+      - Comment
+  /v1/comment/lookup-like-code/{commentCode}:
+    get:
+      consumes:
+      - application/json
+      description: Récupère un commentaire en fonction de son code unique.
+      parameters:
+      - description: Comment Code
+        in: path
+        name: commentCode
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Comment trouvé avec succès
+          schema:
+            $ref: '#/definitions/dto.MessageResponse'
+        "404":
+          description: Comment non trouvé
+          schema:
+            $ref: '#/definitions/dto.MessageResponse'
+        "500":
+          description: Erreur interne du serveur
+          schema:
+            $ref: '#/definitions/dto.MessageResponse'
+      summary: Retrieve comment by comment code
+      tags:
+      - Comment
+  /v1/commentDetails/lookup-comment-code/{commentDetailsCode}:
+    get:
+      consumes:
+      - application/json
+      description: Récupère les details du commentaire en fonction de son code unique.
+      parameters:
+      - description: CommentDetails Code
+        in: path
+        name: commentDetailsCode
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Details du Comment trouvé avec succès
+          schema:
+            $ref: '#/definitions/dto.MessageResponse'
+        "404":
+          description: Comment non trouvé
+          schema:
+            $ref: '#/definitions/dto.MessageResponse'
+        "500":
+          description: Erreur interne du serveur
+          schema:
+            $ref: '#/definitions/dto.MessageResponse'
+      summary: Retrieve commentDetails by commentDetails code
+      tags:
+      - CommentDetails
+swagger: "2.0"

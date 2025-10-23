@@ -1,0 +1,157 @@
+basePath: /api
+definitions:
+  command.LikeCreatedCommand:
+    properties:
+      content_code:
+        maxLength: 20
+        minLength: 3
+        type: string
+      content_type:
+        type: string
+      user_code:
+        maxLength: 20
+        minLength: 3
+        type: string
+    required:
+    - content_code
+    - user_code
+    type: object
+  command.LikeDisLikedCommand:
+    properties:
+      content_code:
+        maxLength: 20
+        minLength: 3
+        type: string
+      user_code:
+        maxLength: 20
+        minLength: 3
+        type: string
+    required:
+    - content_code
+    - user_code
+    type: object
+  dto.MessageResponse:
+    properties:
+      data: {}
+      message:
+        type: string
+      success:
+        type: boolean
+    type: object
+host: 192.168.80.67:4001
+info:
+  contact: {}
+  description: Ceci est une API de test Swagger pour Gin et Gorm
+  title: Mon API Swagger
+  version: "1.0"
+paths:
+  /v1/like/like-create:
+    post:
+      consumes:
+      - application/json
+      description: Enregistre un nouveau like avec les données fournies dans le body.
+      parameters:
+      - description: Like Info
+        in: body
+        name: like
+        required: true
+        schema:
+          $ref: '#/definitions/command.LikeCreatedCommand'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/dto.MessageResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/dto.MessageResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/dto.MessageResponse'
+      summary: Create a new like
+      tags:
+      - Like
+  /v1/like/like-dislike:
+    post:
+      consumes:
+      - application/json
+      description: Retire un like d'un utilisateur. Si le compteur de like est supérieur
+        à 1, il est décrémenté ; sinon, le like est supprimé.
+      parameters:
+      - description: Like Disliked Command
+        in: body
+        name: like
+        required: true
+        schema:
+          $ref: '#/definitions/command.LikeDisLikedCommand'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Dislike processed successfully
+          schema:
+            $ref: '#/definitions/dto.MessageResponse'
+        "400":
+          description: Binding or validation error
+          schema:
+            $ref: '#/definitions/dto.MessageResponse'
+        "500":
+          description: Internal server error
+          schema:
+            $ref: '#/definitions/dto.MessageResponse'
+      summary: Dislike a like
+      tags:
+      - Like
+  /v1/like/lookup-like:
+    get:
+      consumes:
+      - application/json
+      description: Récupère la liste de tous les likes enregistrés.
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Liste des likes récupérée avec succès
+          schema:
+            $ref: '#/definitions/dto.MessageResponse'
+        "500":
+          description: Échec de la récupération des likes
+          schema:
+            $ref: '#/definitions/dto.MessageResponse'
+      summary: Retrieve all like
+      tags:
+      - Like
+  /v1/like/lookup-like-code/{likeCode}:
+    get:
+      consumes:
+      - application/json
+      description: Récupère un like en fonction de son code unique.
+      parameters:
+      - description: Like Code
+        in: path
+        name: likeCode
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Like trouvé avec succès
+          schema:
+            $ref: '#/definitions/dto.MessageResponse'
+        "404":
+          description: Like non trouvé
+          schema:
+            $ref: '#/definitions/dto.MessageResponse'
+        "500":
+          description: Erreur interne du serveur
+          schema:
+            $ref: '#/definitions/dto.MessageResponse'
+      summary: Retrieve like by like code
+      tags:
+      - Like
+swagger: "2.0"

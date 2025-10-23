@@ -1,0 +1,60 @@
+{
+    "swagger": "2.0",
+    "info": {
+        "description": "API pour gérer les utilisateurs",
+        "title": "Test2 API",
+        "contact": {},
+        "version": "1.0"
+    },
+    "host": "localhost:8080",
+    "basePath": "/api",
+    "paths": {
+        "/api/users": {
+            "post": {
+                "description": "Ajoute un utilisateur à la base (exemple)",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "users"
+                ],
+                "summary": "Créer un nouvel utilisateur",
+                "parameters": [
+                    {
+                        "description": "Utilisateur",
+                        "name": "user",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/command.UserCreatedCommand"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/command.UserCreatedCommand"
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "definitions": {
+        "command.UserCreatedCommand": {
+            "type": "object",
+            "properties": {
+                "nom": {
+                    "type": "string"
+                },
+                "prenom": {
+                    "type": "string"
+                }
+            }
+        }
+    }
+}

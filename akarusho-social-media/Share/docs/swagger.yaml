@@ -1,0 +1,169 @@
+basePath: /api
+definitions:
+  command.ShareCreatedCommand:
+    properties:
+      content_code:
+        maxLength: 30
+        minLength: 5
+        type: string
+      receive_code:
+        maxLength: 20
+        minLength: 3
+        type: string
+      send_code:
+        maxLength: 20
+        minLength: 3
+        type: string
+      share_type:
+        maxLength: 30
+        minLength: 5
+        type: string
+    required:
+    - content_code
+    - receive_code
+    - send_code
+    - share_type
+    type: object
+  dto.MessageResponse:
+    properties:
+      data: {}
+      message:
+        type: string
+      success:
+        type: boolean
+    type: object
+host: 192.168.80.35:4004
+info:
+  contact: {}
+  description: Ceci est une API de test Swagger pour Gin et Gorm
+  title: Mon API Swagger
+  version: "1.0"
+paths:
+  /v1/share-details/lookup-share-details:
+    get:
+      consumes:
+      - application/json
+      description: Récupère la liste de tous les détails de partage enregistrés.
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Liste des détails de partage récupérée avec succès
+          schema:
+            $ref: '#/definitions/dto.MessageResponse'
+        "500":
+          description: Échec de la récupération des détails de partage
+          schema:
+            $ref: '#/definitions/dto.MessageResponse'
+      summary: Retrieve all share details
+      tags:
+      - ShareDetails
+  /v1/share-details/lookup-share-details/{shareDetailsCode}:
+    get:
+      consumes:
+      - application/json
+      description: Récupère un détail de partage en fonction de son code unique.
+      parameters:
+      - description: Share Details Code
+        in: path
+        name: shareDetailsCode
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Détail de partage trouvé avec succès
+          schema:
+            $ref: '#/definitions/dto.MessageResponse'
+        "404":
+          description: Détail de partage non trouvé
+          schema:
+            $ref: '#/definitions/dto.MessageResponse'
+        "500":
+          description: Erreur interne du serveur
+          schema:
+            $ref: '#/definitions/dto.MessageResponse'
+      summary: Retrieve share detail by code
+      tags:
+      - ShareDetails
+  /v1/share/create:
+    post:
+      consumes:
+      - application/json
+      description: Enregistre un nouveau partage avec les données fournies dans le
+        body.
+      parameters:
+      - description: Share Info
+        in: body
+        name: share
+        required: true
+        schema:
+          $ref: '#/definitions/command.ShareCreatedCommand'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Share created successfully
+          schema:
+            $ref: '#/definitions/dto.MessageResponse'
+        "400":
+          description: Binding or validation error
+          schema:
+            $ref: '#/definitions/dto.MessageResponse'
+        "500":
+          description: Internal server error
+          schema:
+            $ref: '#/definitions/dto.MessageResponse'
+      summary: Crée un nouveau partage
+      tags:
+      - Share
+  /v1/share/lookup-share:
+    get:
+      consumes:
+      - application/json
+      description: Récupère la liste de tous les partages enregistrés.
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Liste des partages récupérée avec succès
+          schema:
+            $ref: '#/definitions/dto.MessageResponse'
+        "500":
+          description: Échec de la récupération des partages
+          schema:
+            $ref: '#/definitions/dto.MessageResponse'
+      summary: Retrieve all shares
+      tags:
+      - Share
+  /v1/share/lookup-share/{shareCode}:
+    get:
+      consumes:
+      - application/json
+      description: Récupère un partage en fonction de son code unique.
+      parameters:
+      - description: Share Code
+        in: path
+        name: shareCode
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Partage trouvé avec succès
+          schema:
+            $ref: '#/definitions/dto.MessageResponse'
+        "404":
+          description: Partage non trouvé
+          schema:
+            $ref: '#/definitions/dto.MessageResponse'
+        "500":
+          description: Erreur interne du serveur
+          schema:
+            $ref: '#/definitions/dto.MessageResponse'
+      summary: Retrieve share by share code
+      tags:
+      - Share
+swagger: "2.0"

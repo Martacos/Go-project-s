@@ -1,0 +1,278 @@
+{
+    "swagger": "2.0",
+    "info": {
+        "description": "Ceci est une API de test Swagger pour Gin et Gorm",
+        "title": "Mon API Swagger",
+        "contact": {},
+        "version": "1.0"
+    },
+    "host": "192.168.80.4:4000",
+    "basePath": "/api",
+    "paths": {
+        "/v1/text/lookup-text": {
+            "get": {
+                "description": "Récupère la liste de tous les textes enregistrés.",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Text"
+                ],
+                "summary": "Retrieve all texts",
+                "responses": {
+                    "200": {
+                        "description": "Liste des textes récupérée avec succès",
+                        "schema": {
+                            "$ref": "#/definitions/dto.MessageResponse"
+                        }
+                    },
+                    "500": {
+                        "description": "Échec de la récupération des textes",
+                        "schema": {
+                            "$ref": "#/definitions/dto.MessageResponse"
+                        }
+                    }
+                }
+            }
+        },
+        "/v1/text/lookup-text-code/{textCode}": {
+            "get": {
+                "description": "Récupère un texte en fonction de son code unique.",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Text"
+                ],
+                "summary": "Retrieve text by text code",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Text Code",
+                        "name": "textCode",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Texte trouvé avec succès",
+                        "schema": {
+                            "$ref": "#/definitions/dto.MessageResponse"
+                        }
+                    },
+                    "404": {
+                        "description": "Texte non trouvé",
+                        "schema": {
+                            "$ref": "#/definitions/dto.MessageResponse"
+                        }
+                    },
+                    "500": {
+                        "description": "Erreur interne du serveur",
+                        "schema": {
+                            "$ref": "#/definitions/dto.MessageResponse"
+                        }
+                    }
+                }
+            }
+        },
+        "/v1/text/text-create": {
+            "post": {
+                "description": "Enregistre un nouveau text avec les données fournies dans le body.",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Text"
+                ],
+                "summary": "Create a new text",
+                "parameters": [
+                    {
+                        "description": "Text Info",
+                        "name": "text",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/command.TextCreatedCommand"
+                        }
+                    }
+                ],
+                "responses": {
+                    "201": {
+                        "description": "Created",
+                        "schema": {
+                            "$ref": "#/definitions/dto.MessageResponse"
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "schema": {
+                            "$ref": "#/definitions/dto.MessageResponse"
+                        }
+                    },
+                    "500": {
+                        "description": "Internal Server Error",
+                        "schema": {
+                            "$ref": "#/definitions/dto.MessageResponse"
+                        }
+                    }
+                }
+            }
+        },
+        "/v1/text/text-delete/{textCode}": {
+            "delete": {
+                "description": "Supprime un texte en fonction de son text_code.",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Text"
+                ],
+                "summary": "Delete a text",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Text Code à supprimer",
+                        "name": "textCode",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/dto.MessageResponse"
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request - textCode is required",
+                        "schema": {
+                            "$ref": "#/definitions/dto.MessageResponse"
+                        }
+                    },
+                    "500": {
+                        "description": "Internal Server Error - Could not delete text",
+                        "schema": {
+                            "$ref": "#/definitions/dto.MessageResponse"
+                        }
+                    }
+                }
+            }
+        },
+        "/v1/text/text-update": {
+            "put": {
+                "description": "Modifier un texte existant avec les données fournies dans le body.",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Text"
+                ],
+                "summary": "Update a text",
+                "parameters": [
+                    {
+                        "description": "Text Info",
+                        "name": "text",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/command.TextUpdatedCommand"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/dto.MessageResponse"
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "schema": {
+                            "$ref": "#/definitions/dto.MessageResponse"
+                        }
+                    },
+                    "500": {
+                        "description": "Internal Server Error",
+                        "schema": {
+                            "$ref": "#/definitions/dto.MessageResponse"
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "definitions": {
+        "command.TextCreatedCommand": {
+            "type": "object",
+            "required": [
+                "contenu",
+                "user_code"
+            ],
+            "properties": {
+                "contenu": {
+                    "type": "string",
+                    "maxLength": 1000
+                },
+                "user_code": {
+                    "type": "string",
+                    "maxLength": 20
+                }
+            }
+        },
+        "command.TextUpdatedCommand": {
+            "type": "object",
+            "required": [
+                "contenu",
+                "text_code",
+                "user_code"
+            ],
+            "properties": {
+                "contenu": {
+                    "type": "string",
+                    "maxLength": 500,
+                    "minLength": 3
+                },
+                "text_code": {
+                    "type": "string",
+                    "maxLength": 20,
+                    "minLength": 5
+                },
+                "user_code": {
+                    "type": "string",
+                    "maxLength": 20,
+                    "minLength": 5
+                }
+            }
+        },
+        "dto.MessageResponse": {
+            "type": "object",
+            "properties": {
+                "data": {},
+                "message": {
+                    "type": "string"
+                },
+                "success": {
+                    "type": "boolean"
+                }
+            }
+        }
+    }
+}

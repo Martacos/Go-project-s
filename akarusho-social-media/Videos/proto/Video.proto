@@ -1,0 +1,90 @@
+syntax = "proto3";
+
+package upload;
+option go_package = "./proto";
+
+service FileUploadService {
+    rpc UploadFileChunk (FileUploadChunkRequest) returns (FileUploadChunkResponse);
+    rpc ListVideo (Empty) returns (ListVideoResponse);
+    rpc SaveVideoMetadata (VideoMetadata) returns (SaveVideoResponse);
+    rpc GetVideoByCode (GetVideoByCodeRequest) returns (GetVideoByCodeResponse);
+    rpc UpdateVideoMetadata (UpdateVideoRequest) returns (UpdateVideoResponse);
+    rpc DeleteVideo (DeleteVideoRequest) returns (DeleteVideoResponse);
+}
+
+message UploadFileResponse {
+    string url = 1;
+    string id = 2;
+    uint64 size = 3;
+}
+
+message FileUploadChunkRequest {
+    string uuid = 1;
+    bytes chunk = 2;
+    uint64 offset = 3;
+    uint64 size = 4;
+    string name = 5;
+    string type = 6;
+    bool finished = 7;
+}
+
+message FileUploadChunkResponse {
+    oneof data {
+        UploadFileResponse info = 1;
+        Empty empty = 2;
+    }
+}
+
+message ListVideoResponse {
+    repeated UploadFileResponse videos = 1;
+}
+
+message Empty {}
+
+message VideoMetadata {
+    string code = 1;
+    string userCode = 2;
+    string pathVideo = 3;
+    string descriptions = 4;
+    int64 size = 5;
+    string created_at = 6;
+}
+
+message SaveVideoResponse {
+    bool success = 1;
+    string message = 2;
+    VideoMetadata metadata = 3;
+}
+
+message GetVideoByCodeRequest {
+    string code = 1;
+}
+
+message GetVideoByCodeResponse {
+    VideoMetadata metadata = 1;
+    string urlVideo = 2;
+}
+
+message UpdateVideoRequest {
+    string code = 1;
+    string userCode = 2;
+    string pathVideo = 3;
+    string descriptions = 4;
+    int64 size = 5;
+    string updated_at = 6;
+}
+
+message UpdateVideoResponse {
+    bool success = 1;
+    string message = 2;
+    VideoMetadata metadata = 3;
+}
+
+message DeleteVideoRequest {
+    string code = 1;
+}
+
+message DeleteVideoResponse {
+    bool success = 1;
+    string message = 2;
+}

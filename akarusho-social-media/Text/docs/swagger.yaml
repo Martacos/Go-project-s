@@ -1,0 +1,186 @@
+basePath: /api
+definitions:
+  command.TextCreatedCommand:
+    properties:
+      contenu:
+        maxLength: 1000
+        type: string
+      user_code:
+        maxLength: 20
+        type: string
+    required:
+    - contenu
+    - user_code
+    type: object
+  command.TextUpdatedCommand:
+    properties:
+      contenu:
+        maxLength: 500
+        minLength: 3
+        type: string
+      text_code:
+        maxLength: 20
+        minLength: 5
+        type: string
+      user_code:
+        maxLength: 20
+        minLength: 5
+        type: string
+    required:
+    - contenu
+    - text_code
+    - user_code
+    type: object
+  dto.MessageResponse:
+    properties:
+      data: {}
+      message:
+        type: string
+      success:
+        type: boolean
+    type: object
+host: 192.168.80.4:4000
+info:
+  contact: {}
+  description: Ceci est une API de test Swagger pour Gin et Gorm
+  title: Mon API Swagger
+  version: "1.0"
+paths:
+  /v1/text/lookup-text:
+    get:
+      consumes:
+      - application/json
+      description: Récupère la liste de tous les textes enregistrés.
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Liste des textes récupérée avec succès
+          schema:
+            $ref: '#/definitions/dto.MessageResponse'
+        "500":
+          description: Échec de la récupération des textes
+          schema:
+            $ref: '#/definitions/dto.MessageResponse'
+      summary: Retrieve all texts
+      tags:
+      - Text
+  /v1/text/lookup-text-code/{textCode}:
+    get:
+      consumes:
+      - application/json
+      description: Récupère un texte en fonction de son code unique.
+      parameters:
+      - description: Text Code
+        in: path
+        name: textCode
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Texte trouvé avec succès
+          schema:
+            $ref: '#/definitions/dto.MessageResponse'
+        "404":
+          description: Texte non trouvé
+          schema:
+            $ref: '#/definitions/dto.MessageResponse'
+        "500":
+          description: Erreur interne du serveur
+          schema:
+            $ref: '#/definitions/dto.MessageResponse'
+      summary: Retrieve text by text code
+      tags:
+      - Text
+  /v1/text/text-create:
+    post:
+      consumes:
+      - application/json
+      description: Enregistre un nouveau text avec les données fournies dans le body.
+      parameters:
+      - description: Text Info
+        in: body
+        name: text
+        required: true
+        schema:
+          $ref: '#/definitions/command.TextCreatedCommand'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/dto.MessageResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/dto.MessageResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/dto.MessageResponse'
+      summary: Create a new text
+      tags:
+      - Text
+  /v1/text/text-delete/{textCode}:
+    delete:
+      consumes:
+      - application/json
+      description: Supprime un texte en fonction de son text_code.
+      parameters:
+      - description: Text Code à supprimer
+        in: path
+        name: textCode
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.MessageResponse'
+        "400":
+          description: Bad Request - textCode is required
+          schema:
+            $ref: '#/definitions/dto.MessageResponse'
+        "500":
+          description: Internal Server Error - Could not delete text
+          schema:
+            $ref: '#/definitions/dto.MessageResponse'
+      summary: Delete a text
+      tags:
+      - Text
+  /v1/text/text-update:
+    put:
+      consumes:
+      - application/json
+      description: Modifier un texte existant avec les données fournies dans le body.
+      parameters:
+      - description: Text Info
+        in: body
+        name: text
+        required: true
+        schema:
+          $ref: '#/definitions/command.TextUpdatedCommand'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.MessageResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/dto.MessageResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/dto.MessageResponse'
+      summary: Update a text
+      tags:
+      - Text
+swagger: "2.0"

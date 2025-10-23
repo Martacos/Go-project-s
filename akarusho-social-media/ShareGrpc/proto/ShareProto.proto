@@ -1,0 +1,87 @@
+syntax = "proto3";
+
+package shares;
+
+option go_package = "sharegrpc/proto";
+
+import "google/protobuf/timestamp.proto";
+
+message Share {
+  string id = 1;               
+  string share_code = 2;       
+  string content_code = 3;     
+  string share_type = 4;       
+  int64 share_count = 5;       
+  google.protobuf.Timestamp created_at = 6;
+  google.protobuf.Timestamp updated_at = 7;
+}
+
+message ShareDetail {
+  string id = 1;                  
+  string share_details_code = 2;  
+  string share_code = 3;          
+  string send_code = 4;           
+  string receive_code = 5;        
+  google.protobuf.Timestamp created_at = 6;
+  google.protobuf.Timestamp updated_at = 7;
+}
+
+message CreateShareRequest {
+  string share_type = 1;      
+  string content_code = 2;    
+  string send_code = 3;       
+  string receive_code = 4;    
+}
+
+message CreateShareResponse {
+  string share_detail_id = 1;
+  string share_code = 2;
+  int64 share_count = 3;
+}
+
+message GetShareRequest {
+  string share_code = 1;
+}
+
+message GetShareResponse {
+  Share share = 1;
+  repeated ShareDetail share_details = 2;
+}
+
+
+message UpdateShareDetailRequest {
+  string share_details_code = 1;
+  string send_code = 2;       
+  string receive_code = 3;    
+}
+
+message UpdateShareDetailResponse {
+  string message = 1;
+}
+
+
+message DeleteShareDetailRequest {
+  string share_details_code = 1;
+}
+
+message DeleteShareDetailResponse {
+  string message = 1;
+}
+
+message ListSharesRequest {}
+
+message ListSharesResponse {
+  repeated Share shares = 1;
+}
+
+service SharesService {
+  rpc CreateShare(CreateShareRequest) returns (CreateShareResponse);
+  
+  rpc GetShare(GetShareRequest) returns (GetShareResponse);
+  
+  rpc UpdateShareDetail(UpdateShareDetailRequest) returns (UpdateShareDetailResponse);
+  
+  rpc DeleteShareDetail(DeleteShareDetailRequest) returns (DeleteShareDetailResponse);
+  
+  rpc ListShares(ListSharesRequest) returns (ListSharesResponse);
+}

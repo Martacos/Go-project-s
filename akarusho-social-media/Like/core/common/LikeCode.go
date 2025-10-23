@@ -1,0 +1,22 @@
+package common
+
+import (
+	"fmt"
+	"strconv"
+)
+
+func GenerateLikeCode(transactionCode string) string {
+	if len(transactionCode) < 3 {
+		return ""
+	}
+
+	stringServiceCode := transactionCode[2:]
+
+	transactionNumber, err := strconv.ParseInt(stringServiceCode, 10, 64)
+	if err != nil {
+		return ""
+	}
+	transactionNumber += 1
+
+	return fmt.Sprintf("LK%08d", transactionNumber)
+}

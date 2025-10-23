@@ -1,0 +1,72 @@
+syntax = "proto3";
+
+package text;
+
+option go_package = "textgrpc/proto";
+import "google/protobuf/timestamp.proto";
+
+message Text {
+  string id = 1;
+  string text_code = 2;
+  string user_code = 3;
+  string contenu = 4;
+  google.protobuf.Timestamp created_at = 5;
+  google.protobuf.Timestamp updated_at = 6;
+}
+
+message CreateTextRequest {
+  string text_code = 1;
+  string user_code = 2;
+  string contenu = 3;
+}
+
+message CreateTextResponse {
+  string id = 1;
+}
+
+message GetTextByCodeRequest {
+  string text_code = 1;
+}
+
+message GetTextByCodeResponse {
+  Text text = 1;
+}
+
+message UpdateTextRequest {
+  string text_code = 1;
+  string user_code = 2;
+  string contenu = 3;
+}
+
+message UpdateTextResponse {
+  string message = 1;
+}
+
+message DeleteTextRequest {
+  string text_code = 1;
+}
+
+message DeleteTextResponse {
+  string message = 1;
+}
+
+message ListAllTextsRequest {}
+
+message ListAllTextsResponse {
+  repeated Text texts = 1;
+}
+
+message FindLastTextRequest {}
+
+message FindLastTextResponse {
+  Text text = 1;
+}
+
+service TextService {
+  rpc CreateText(CreateTextRequest) returns (CreateTextResponse);
+  rpc GetTextByCode(GetTextByCodeRequest) returns (GetTextByCodeResponse);
+  rpc UpdateText(UpdateTextRequest) returns (UpdateTextResponse);
+  rpc DeleteText(DeleteTextRequest) returns (DeleteTextResponse);
+  rpc ListAllTexts(ListAllTextsRequest) returns (ListAllTextsResponse);
+  rpc FindLastText(FindLastTextRequest) returns (FindLastTextResponse);
+}

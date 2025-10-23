@@ -1,0 +1,233 @@
+{
+    "swagger": "2.0",
+    "info": {
+        "description": "Ceci est une API de test Swagger pour Gin et Gorm",
+        "title": "Mon API Swagger",
+        "contact": {},
+        "version": "1.0"
+    },
+    "host": "192.168.80.67:4001",
+    "basePath": "/api",
+    "paths": {
+        "/v1/like/like-create": {
+            "post": {
+                "description": "Enregistre un nouveau like avec les données fournies dans le body.",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Like"
+                ],
+                "summary": "Create a new like",
+                "parameters": [
+                    {
+                        "description": "Like Info",
+                        "name": "like",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/command.LikeCreatedCommand"
+                        }
+                    }
+                ],
+                "responses": {
+                    "201": {
+                        "description": "Created",
+                        "schema": {
+                            "$ref": "#/definitions/dto.MessageResponse"
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "schema": {
+                            "$ref": "#/definitions/dto.MessageResponse"
+                        }
+                    },
+                    "500": {
+                        "description": "Internal Server Error",
+                        "schema": {
+                            "$ref": "#/definitions/dto.MessageResponse"
+                        }
+                    }
+                }
+            }
+        },
+        "/v1/like/like-dislike": {
+            "post": {
+                "description": "Retire un like d'un utilisateur. Si le compteur de like est supérieur à 1, il est décrémenté ; sinon, le like est supprimé.",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Like"
+                ],
+                "summary": "Dislike a like",
+                "parameters": [
+                    {
+                        "description": "Like Disliked Command",
+                        "name": "like",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/command.LikeDisLikedCommand"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Dislike processed successfully",
+                        "schema": {
+                            "$ref": "#/definitions/dto.MessageResponse"
+                        }
+                    },
+                    "400": {
+                        "description": "Binding or validation error",
+                        "schema": {
+                            "$ref": "#/definitions/dto.MessageResponse"
+                        }
+                    },
+                    "500": {
+                        "description": "Internal server error",
+                        "schema": {
+                            "$ref": "#/definitions/dto.MessageResponse"
+                        }
+                    }
+                }
+            }
+        },
+        "/v1/like/lookup-like": {
+            "get": {
+                "description": "Récupère la liste de tous les likes enregistrés.",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Like"
+                ],
+                "summary": "Retrieve all like",
+                "responses": {
+                    "200": {
+                        "description": "Liste des likes récupérée avec succès",
+                        "schema": {
+                            "$ref": "#/definitions/dto.MessageResponse"
+                        }
+                    },
+                    "500": {
+                        "description": "Échec de la récupération des likes",
+                        "schema": {
+                            "$ref": "#/definitions/dto.MessageResponse"
+                        }
+                    }
+                }
+            }
+        },
+        "/v1/like/lookup-like-code/{likeCode}": {
+            "get": {
+                "description": "Récupère un like en fonction de son code unique.",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Like"
+                ],
+                "summary": "Retrieve like by like code",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Like Code",
+                        "name": "likeCode",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Like trouvé avec succès",
+                        "schema": {
+                            "$ref": "#/definitions/dto.MessageResponse"
+                        }
+                    },
+                    "404": {
+                        "description": "Like non trouvé",
+                        "schema": {
+                            "$ref": "#/definitions/dto.MessageResponse"
+                        }
+                    },
+                    "500": {
+                        "description": "Erreur interne du serveur",
+                        "schema": {
+                            "$ref": "#/definitions/dto.MessageResponse"
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "definitions": {
+        "command.LikeCreatedCommand": {
+            "type": "object",
+            "required": [
+                "content_code",
+                "user_code"
+            ],
+            "properties": {
+                "content_code": {
+                    "type": "string",
+                    "maxLength": 20,
+                    "minLength": 3
+                },
+                "content_type": {
+                    "type": "string"
+                },
+                "user_code": {
+                    "type": "string",
+                    "maxLength": 20,
+                    "minLength": 3
+                }
+            }
+        },
+        "command.LikeDisLikedCommand": {
+            "type": "object",
+            "required": [
+                "content_code",
+                "user_code"
+            ],
+            "properties": {
+                "content_code": {
+                    "type": "string",
+                    "maxLength": 20,
+                    "minLength": 3
+                },
+                "user_code": {
+                    "type": "string",
+                    "maxLength": 20,
+                    "minLength": 3
+                }
+            }
+        },
+        "dto.MessageResponse": {
+            "type": "object",
+            "properties": {
+                "data": {},
+                "message": {
+                    "type": "string"
+                },
+                "success": {
+                    "type": "boolean"
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,109 @@
+syntax = "proto3";
+
+package comments;
+
+option go_package = "commentsgrpc/proto";
+
+import "google/protobuf/timestamp.proto";
+
+// Message représentant la donnée principale des commentaires.
+message Comment {
+  string id = 1;                         // Identifiant généré par MongoDB.
+  string comment_code = 2;               // Code identifiant le commentaire.
+  string content_code = 3;               // Code identifiant le contenu concerné.
+  string comment_type = 4;               // Type de commentaire (exemple: avis, question, etc.).
+  int64 comment_count = 5;               // Nombre de commentaires associés.
+  google.protobuf.Timestamp created_at = 6;
+  google.protobuf.Timestamp updated_at = 7;
+}
+
+// Message représentant le détail d'un commentaire (chaque soumission par un utilisateur).
+message CommentDetail {
+  string id = 1;                         // Identifiant généré par MongoDB.
+  string comment_details_code = 2;       // Code identifiant le détail du commentaire.
+  string comment_code = 3;               // Code du commentaire (référence à Comment).
+  string user_code = 4;                  // Code de l'utilisateur qui a commenté.
+  string comment = 5;                    // Le texte du commentaire.
+  google.protobuf.Timestamp created_at = 6;
+  google.protobuf.Timestamp updated_at = 7;
+}
+
+// -----------------------------
+// Requête et réponse pour la création d'un commentaire (détail)
+// La logique côté serveur consistera à vérifier si un Comment existe
+// pour le content_code et comment_type donné, et si oui, incrémenter son compteur.
+message CreateCommentRequest {
+  string comment = 1;          // Texte du commentaire.
+  string comment_type = 2;     // Type de commentaire.
+  string content_code = 3;     // Identifiant du contenu.
+  string user_code = 4;        // Identifiant de l'utilisateur.
+}
+
+message CreateCommentResponse {
+  // Retourne l'identifiant du détail de commentaire créé
+  // ainsi que le code du commentaire et le compteur mis à jour.
+  string comment_detail_id = 1;
+  string comment_code = 2;
+  int64 comment_count = 3;
+}
+
+// -----------------------------
+// Requête et réponse pour obtenir un Comment et ses détails par son comment_code.
+message GetCommentRequest {
+  string comment_code = 1;
+}
+
+message GetCommentResponse {
+  Comment comment = 1;
+  repeated CommentDetail comment_details = 2;
+}
+
+// -----------------------------
+// Pour modifier un détail de commentaire (par exemple le texte, si autorisé).
+message UpdateCommentDetailRequest {
+  // On identifiera le détail à modifier via son code.
+  string comment_details_code = 1;
+  string comment = 2;
+  // Optionnellement, on peut autoriser la mise à jour d'autres champs comme updated_at (géré côté serveur).
+}
+
+message UpdateCommentDetailResponse {
+  string message = 1;
+}
+
+// -----------------------------
+// Pour supprimer un détail de commentaire (et éventuellement décrémenter le compteur du Comment associé).
+message DeleteCommentDetailRequest {
+  string comment_details_code = 1;
+}
+
+message DeleteCommentDetailResponse {
+  string message = 1;
+}
+
+// -----------------------------
+// Pour lister l'ensemble des Comments (et/ou leurs détails si nécessaire).
+message ListCommentsRequest {}
+
+message ListCommentsResponse {
+  repeated Comment comments = 1;
+}
+
+// -----------------------------
+// Définition du service gRPC fournissant le CRUD sur les commentaires et leurs détails.
+service CommentsService {
+  // Crée (ou met à jour) un Comment et ajoute un CommentDetail
+  rpc CreateComment(CreateCommentRequest) returns (CreateCommentResponse);
+  
+  // Récupère un Comment et la liste de ses CommentDetails à partir de son code
+  rpc GetComment(GetCommentRequest) returns (GetCommentResponse);
+  
+  // Met à jour un CommentDetail existant
+  rpc UpdateCommentDetail(UpdateCommentDetailRequest) returns (UpdateCommentDetailResponse);
+  
+  // Supprime un CommentDetail et décrémente le compteur dans Comment associé (logique côté serveur)
+  rpc DeleteCommentDetail(DeleteCommentDetailRequest) returns (DeleteCommentDetailResponse);
+  
+  // Liste l'ensemble des Comments disponibles
+  rpc ListComments(ListCommentsRequest) returns (ListCommentsResponse);
+}

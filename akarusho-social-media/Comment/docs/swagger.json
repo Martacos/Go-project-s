@@ -1,0 +1,377 @@
+{
+    "swagger": "2.0",
+    "info": {
+        "description": "Ceci est une API de test Swagger pour Gin et Gorm",
+        "title": "Mon API Swagger",
+        "contact": {},
+        "version": "1.0"
+    },
+    "host": "192.168.80.35:4003",
+    "basePath": "/api",
+    "paths": {
+        "/v1/comment-details/lookup-comment-details": {
+            "get": {
+                "description": "Récupère la liste de tous les details des commentaires enregistrés.",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "CommentDetails"
+                ],
+                "summary": "Retrieve all comment details",
+                "responses": {
+                    "200": {
+                        "description": "Liste des details du commentaires récupérée avec succès",
+                        "schema": {
+                            "$ref": "#/definitions/dto.MessageResponse"
+                        }
+                    },
+                    "500": {
+                        "description": "Échec de la récupération des details du commentaires",
+                        "schema": {
+                            "$ref": "#/definitions/dto.MessageResponse"
+                        }
+                    }
+                }
+            }
+        },
+        "/v1/comment/comment-create": {
+            "post": {
+                "description": "Enregistre un nouveau commentaire avec les données fournies dans le body.",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Comment"
+                ],
+                "summary": "Create a new comment",
+                "parameters": [
+                    {
+                        "description": "Comment Info",
+                        "name": "comment",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/command.CommentCreatedCommand"
+                        }
+                    }
+                ],
+                "responses": {
+                    "201": {
+                        "description": "Comment created successfully",
+                        "schema": {
+                            "$ref": "#/definitions/dto.MessageResponse"
+                        }
+                    },
+                    "400": {
+                        "description": "Binding or validation error",
+                        "schema": {
+                            "$ref": "#/definitions/dto.MessageResponse"
+                        }
+                    },
+                    "500": {
+                        "description": "Internal server error",
+                        "schema": {
+                            "$ref": "#/definitions/dto.MessageResponse"
+                        }
+                    }
+                }
+            }
+        },
+        "/v1/comment/comment-delete/{commentDetailsCode}": {
+            "delete": {
+                "description": "Supprime un détail de commentaire spécifique en utilisant son code unique.",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Comment"
+                ],
+                "summary": "Supprimer un détail de commentaire",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Code unique du détail du commentaire à supprimer",
+                        "name": "commentDetailsCode",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Détail du commentaire supprimé avec succès",
+                        "schema": {
+                            "$ref": "#/definitions/dto.MessageResponse"
+                        }
+                    },
+                    "404": {
+                        "description": "Détail du commentaire introuvable",
+                        "schema": {
+                            "$ref": "#/definitions/dto.MessageResponse"
+                        }
+                    },
+                    "500": {
+                        "description": "Erreur interne du serveur",
+                        "schema": {
+                            "$ref": "#/definitions/dto.MessageResponse"
+                        }
+                    }
+                }
+            }
+        },
+        "/v1/comment/comment-update": {
+            "put": {
+                "description": "Met à jour le contenu d'un commentaire existant",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Comment"
+                ],
+                "summary": "Mettre à jour un commentaire",
+                "parameters": [
+                    {
+                        "description": "Données du commentaire à mettre à jour",
+                        "name": "comment",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/command.CommentUpdatedCommand"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Commentaire mis à jour avec succès",
+                        "schema": {
+                            "$ref": "#/definitions/dto.MessageResponse"
+                        }
+                    },
+                    "400": {
+                        "description": "Erreur de validation",
+                        "schema": {
+                            "$ref": "#/definitions/dto.MessageResponse"
+                        }
+                    },
+                    "404": {
+                        "description": "Commentaire non trouvé",
+                        "schema": {
+                            "$ref": "#/definitions/dto.MessageResponse"
+                        }
+                    },
+                    "500": {
+                        "description": "Erreur interne du serveur",
+                        "schema": {
+                            "$ref": "#/definitions/dto.MessageResponse"
+                        }
+                    }
+                }
+            }
+        },
+        "/v1/comment/lookup-comment": {
+            "get": {
+                "description": "Récupère la liste de tous les commentaires enregistrés.",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Comment"
+                ],
+                "summary": "Retrieve all comments",
+                "responses": {
+                    "200": {
+                        "description": "Liste des commentaires récupérée avec succès",
+                        "schema": {
+                            "$ref": "#/definitions/dto.MessageResponse"
+                        }
+                    },
+                    "500": {
+                        "description": "Échec de la récupération des commentaires",
+                        "schema": {
+                            "$ref": "#/definitions/dto.MessageResponse"
+                        }
+                    }
+                }
+            }
+        },
+        "/v1/comment/lookup-like-code/{commentCode}": {
+            "get": {
+                "description": "Récupère un commentaire en fonction de son code unique.",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Comment"
+                ],
+                "summary": "Retrieve comment by comment code",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Comment Code",
+                        "name": "commentCode",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Comment trouvé avec succès",
+                        "schema": {
+                            "$ref": "#/definitions/dto.MessageResponse"
+                        }
+                    },
+                    "404": {
+                        "description": "Comment non trouvé",
+                        "schema": {
+                            "$ref": "#/definitions/dto.MessageResponse"
+                        }
+                    },
+                    "500": {
+                        "description": "Erreur interne du serveur",
+                        "schema": {
+                            "$ref": "#/definitions/dto.MessageResponse"
+                        }
+                    }
+                }
+            }
+        },
+        "/v1/commentDetails/lookup-comment-code/{commentDetailsCode}": {
+            "get": {
+                "description": "Récupère les details du commentaire en fonction de son code unique.",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "CommentDetails"
+                ],
+                "summary": "Retrieve commentDetails by commentDetails code",
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "CommentDetails Code",
+                        "name": "commentDetailsCode",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Details du Comment trouvé avec succès",
+                        "schema": {
+                            "$ref": "#/definitions/dto.MessageResponse"
+                        }
+                    },
+                    "404": {
+                        "description": "Comment non trouvé",
+                        "schema": {
+                            "$ref": "#/definitions/dto.MessageResponse"
+                        }
+                    },
+                    "500": {
+                        "description": "Erreur interne du serveur",
+                        "schema": {
+                            "$ref": "#/definitions/dto.MessageResponse"
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "definitions": {
+        "command.CommentCreatedCommand": {
+            "type": "object",
+            "required": [
+                "comment",
+                "comment_type",
+                "content_code",
+                "user_code"
+            ],
+            "properties": {
+                "comment": {
+                    "type": "string",
+                    "maxLength": 300,
+                    "minLength": 2
+                },
+                "comment_type": {
+                    "type": "string",
+                    "maxLength": 30,
+                    "minLength": 2
+                },
+                "content_code": {
+                    "type": "string",
+                    "maxLength": 20,
+                    "minLength": 5
+                },
+                "user_code": {
+                    "type": "string",
+                    "maxLength": 20,
+                    "minLength": 3
+                }
+            }
+        },
+        "command.CommentUpdatedCommand": {
+            "type": "object",
+            "required": [
+                "comment",
+                "comment_code",
+                "comment_type",
+                "user_code"
+            ],
+            "properties": {
+                "comment": {
+                    "type": "string",
+                    "maxLength": 300,
+                    "minLength": 2
+                },
+                "comment_code": {
+                    "type": "string",
+                    "maxLength": 20,
+                    "minLength": 3
+                },
+                "comment_type": {
+                    "type": "string",
+                    "maxLength": 30,
+                    "minLength": 2
+                },
+                "user_code": {
+                    "type": "string",
+                    "maxLength": 20,
+                    "minLength": 3
+                }
+            }
+        },
+        "dto.MessageResponse": {
+            "type": "object",
+            "properties": {
+                "data": {},
+                "message": {
+                    "type": "string"
+                },
+                "success": {
+                    "type": "boolean"
+                }
+            }
+        }
+    }
+}
